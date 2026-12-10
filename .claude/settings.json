@@ -67,7 +67,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/validate-memory-search.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-memory-search.sh\"",
             "timeout": 5000
           }
         ]
@@ -77,7 +77,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/worktree-guard.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/worktree-guard.sh\"",
             "timeout": 5000
           }
         ]
@@ -115,16 +115,6 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Edit|Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/edit-readback-reminder.sh",
-            "timeout": 5000
-          }
-        ]
-      },
-      {
         "matcher": "Edit|Write",
         "hooks": [
           {
@@ -145,11 +135,21 @@
         ]
       },
       {
+        "matcher": "Edit|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/edit-readback-reminder.sh\"",
+            "timeout": 5000
+          }
+        ]
+      },
+      {
         "matcher": ".*",
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/observation-capture.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/observation-capture.sh\"",
             "timeout": 5000
           }
         ]
