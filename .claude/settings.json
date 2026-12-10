@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/retro-check.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/retro-check.sh\"",
             "timeout": 10000
           },
           {
@@ -119,17 +119,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/rule-narrative-bloat-reminder.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/rule-narrative-bloat-reminder.sh\"",
             "timeout": 5000
           },
           {
             "type": "command",
-            "command": "bash .claude/hooks/lesson-frontmatter-reminder.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lesson-frontmatter-reminder.sh\"",
             "timeout": 5000
           },
           {
             "type": "command",
-            "command": "bash .claude/hooks/lesson-pmd-sync.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lesson-pmd-sync.sh\"",
             "timeout": 15000
           }
         ]
